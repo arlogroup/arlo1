@@ -325,10 +325,10 @@
     <div class="wrap">
       <div class="progress-zone" id="progressZone" hidden>
         <div class="progress-meta">
-          <span id="progressLabel">Question 1 of 4</span>
+          <span id="progressLabel">Question 1 of 6</span>
           <span class="pct" id="progressPct">0%</span>
         </div>
-        <div class="track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="progressBar">
+        <div class="track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progressBar">
           <div class="fill" id="progressFill"></div>
         </div>
       </div>
@@ -343,11 +343,11 @@
             </svg>
           </div>
           <h1 id="startTitle">How Sharp Is Your Memory, Really?</h1>
-          <p class="lede">Answer <strong>4 quick questions</strong> and get your personal memory check result. Takes about <strong>30 seconds</strong>.</p>
+          <p class="lede">Answer <strong>6 quick questions</strong> and get your personal memory check result. Takes about <strong>45 seconds</strong>.</p>
           <ul class="facts">
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-              About 30 seconds
+              About 45 seconds
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M21 12a9 9 0 1 1-6.2-8.56"/></svg>
@@ -440,6 +440,24 @@
             { text: "Sharp and focused", score: 0 },
             { text: "A little foggy", score: 1 },
             { text: "Foggy most days", score: 2 }
+          ]
+        },
+        {
+          label: "Notes & reminders",
+          text: "How much do you rely on notes, lists or phone reminders to remember everyday things?",
+          answers: [
+            { text: "Hardly ever", score: 0 },
+            { text: "For some things", score: 1 },
+            { text: "For almost everything", score: 2 }
+          ]
+        },
+        {
+          label: "Focus",
+          text: "How often do you lose focus while reading or following a conversation?",
+          answers: [
+            { text: "Rarely", score: 0 },
+            { text: "Sometimes", score: 1 },
+            { text: "Very often", score: 2 }
           ]
         }
       ];
@@ -540,7 +558,7 @@
 
       function totalScore() {
         var sum = 0;
-        // All 4 questions are scored (indexes 0-3), range 0-8
+        // All 6 questions are scored (indexes 0-5), range 0-12
         for (var i = 0; i < QUESTIONS.length; i++) {
           var idx = picked[i];
           if (typeof idx === "number") sum += QUESTIONS[i].answers[idx].score;
@@ -586,9 +604,9 @@
       function showResult() {
         var score = totalScore();
         var headline;
-        if (score <= 2) {
+        if (score <= 3) {
           headline = "Good news: your memory still seems fairly sharp.";
-        } else if (score <= 5) {
+        } else if (score <= 8) {
           headline = "You\u2019re starting to notice the fog more often.";
         } else {
           headline = "Those little lapses are becoming part of your day.";
@@ -597,7 +615,7 @@
         var bodyA = "Based on your answers, your everyday memory is holding up better than most. Here's what few people realize: the adults who stay sharp for years usually aren't doing anything extreme — they share a few small daily habits that quietly support memory, focus and mental clarity. The short presentation below walks through the simple once-a-day routine more and more of them are adding to their mornings. Worth a look while you're ahead.";
         var bodyB = "You know the moments: walking into a room and forgetting why, losing a name that was right there, reading the same line twice. Your answers say those moments are showing up more often — and for most adults over 50, they rarely fix themselves on their own. What they do respond to is routine. The short presentation below shows the simple once-a-day natural routine people are using to support their memory, focus and mental clarity — and why timing matters more than most people think.";
         var bodyC = "When the little lapses start happening almost every day, it's not just frustrating — it can shake how confident you feel in your own day. Your answers paint exactly that picture, and you're far from alone: it's one of the most common concerns adults over 50 talk about. The encouraging part? Supporting your memory doesn't require a complicated overhaul. The short presentation below explains the simple once-a-day natural routine designed to support memory, focus and mental clarity. Watch it and judge for yourself.";
-        document.getElementById("resultBody").textContent = score <= 2 ? bodyA : (score <= 5 ? bodyB : bodyC);
+        document.getElementById("resultBody").textContent = score <= 3 ? bodyA : (score <= 8 ? bodyB : bodyC);
         progressZone.hidden = false;
         progressLabel.textContent = "Quiz complete";
         setProgress(QUESTIONS.length, QUESTIONS.length);

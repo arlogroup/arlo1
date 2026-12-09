@@ -1,1060 +1,160 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ARLOMI GROUP | Marketing Digital en Redes Sociales</title>     <link rel="icon" type="image/png" href="logo-oficial-arlomigroup.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --neon-cyan: #0ff0fc;
-            --neon-pink: #ff2a6d;
-            --neon-purple: #8a2be2;
-            --dark-bg: #0a0a16;
-            --darker-bg: #050510;
-            --card-bg: rgba(16, 18, 37, 0.6);
-            --text-primary: #ffffff;
-            --text-secondary: #a9b2c3;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Outfit', sans-serif;
-            background: var(--darker-bg);
-            color: var(--text-primary);
-            line-height: 1.6;
-            overflow-x: hidden;
-            background-image: 
-                radial-gradient(circle at 15% 50%, rgba(28, 20, 67, 0.4) 0%, transparent 40%),
-                radial-gradient(circle at 85% 30%, rgba(70, 16, 105, 0.4) 0%, transparent 40%);
-            min-height: 100vh;
-        }
-
-        #particles-js {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-        }
-
-        .grid-background {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                linear-gradient(rgba(10, 15, 40, 0.7) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(10, 15, 40, 0.7) 1px, transparent 1px);
-            background-size: 40px 40px;
-            perspective: 1000px;
-            transform-style: preserve-3d;
-            transform: rotateX(60deg) translateZ(-100px);
-            z-index: -1;
-            opacity: 0.2;
-            animation: gridMove 20s infinite linear;
-        }
-
-        @keyframes gridMove {
-            0% { background-position: 0 0; }
-            100% { background-position: 0 40px; }
-        }
-
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        header {
-            padding: 1.5rem 0;
-            position: fixed;
-            width: 100%;
-            z-index: 1000;
-            backdrop-filter: blur(10px);
-            background: rgba(10, 10, 22, 0.8);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.4s ease;
-        }
-
-        header.scrolled {
-            padding: 1rem 0;
-            background: rgba(5, 5, 16, 0.95);
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
-        }
-
-        .header-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-        }
-
-        .logo-img{width:44px;height:44px;border-radius:50%;object-fit:cover;margin-right:.75rem;}.logo-text {
-            font-family: 'Exo 2', sans-serif;
-            font-weight: 800;
-            font-size: 2rem;
-            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-pink));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            text-shadow: 0 0 10px rgba(0, 240, 252, 0.3);
-        }
-
-        .logo-group {
-            font-family: 'Exo 2', sans-serif;
-            font-weight: 400;
-            font-size: 1.2rem;
-            color: var(--text-secondary);
-            margin-left: 0.5rem;
-            align-self: flex-end;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-        }
-
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .nav-links a:hover {
-            color: var(--text-primary);
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-pink));
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding-top: 80px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 800px;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            background: rgba(255, 255, 255, 0.1);
-            color: var(--neon-cyan);
-            padding: 0.5rem 1.5rem;
-            border-radius: 50px;
-            font-size: 0.9rem;
-            margin-bottom: 1.5rem;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(10, 240, 252, 0.4); }
-            70% { box-shadow: 0 0 0 10px rgba(10, 240, 252, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(10, 240, 252, 0); }
-        }
-
-        h1 {
-            font-family: 'Exo 2', sans-serif;
-            font-size: 4rem;
-            font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(45deg, var(--text-primary), var(--neon-cyan), var(--neon-pink));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            color: var(--text-secondary);
-            margin-bottom: 2.5rem;
-            max-width: 600px;
-        }
-
-        .cta-button {
-            display: inline-block;
-            background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
-            color: white;
-            padding: 1rem 2.5rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: all 0.4s ease;
-            box-shadow: 0 10px 20px rgba(255, 42, 109, 0.3);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cta-button:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(255, 42, 109, 0.5);
-        }
-
-        .cta-button::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-            transition: 0.5s;
-        }
-
-        .cta-button:hover::before {
-            left: 100%;
-        }
-
-        .floating-elements {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            overflow: hidden;
-            z-index: 1;
-        }
-
-        .floating-element {
-            position: absolute;
-            border-radius: 50%;
-            opacity: 0.5;
-            filter: blur(40px);
-            z-index: -1;
-        }
-
-        .float-1 {
-            width: 300px;
-            height: 300px;
-            background: var(--neon-cyan);
-            top: 20%;
-            right: 10%;
-            animation: float 15s infinite ease-in-out;
-        }
-
-        .float-2 {
-            width: 200px;
-            height: 200px;
-            background: var(--neon-pink);
-            top: 60%;
-            left: 10%;
-            animation: float 12s infinite ease-in-out 1s;
-        }
-
-        .float-3 {
-            width: 150px;
-            height: 150px;
-            background: var(--neon-purple);
-            bottom: 20%;
-            right: 20%;
-            animation: float 10s infinite ease-in-out 2s;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0) translateX(0) scale(1); }
-            25% { transform: translateY(-20px) translateX(30px) scale(1.05); }
-            50% { transform: translateY(20px) translateX(-30px) scale(0.95); }
-            75% { transform: translateY(-30px) translateX(-20px) scale(1.1); }
-        }
-
-        .services {
-            padding: 8rem 0;
-            position: relative;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 5rem;
-            position: relative;
-        }
-
-        .section-title h2 {
-            font-family: 'Exo 2', sans-serif;
-            font-size: 3rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-pink));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .section-title p {
-            color: var(--text-secondary);
-            font-size: 1.2rem;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2.5rem;
-        }
-
-        .service-card {
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 2.5rem;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
-            z-index: 1;
-        }
-
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(45deg, rgba(255, 42, 109, 0.1), rgba(10, 240, 252, 0.1));
-            z-index: -1;
-            opacity: 0;
-            transition: opacity 0.4s ease;
-        }
-
-        .service-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-        }
-
-        .service-card:hover::before {
-            opacity: 1;
-        }
-
-        .service-icon {
-            font-size: 3rem;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-pink));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .service-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            font-weight: 600;
-        }
-
-        .service-card p {
-            color: var(--text-secondary);
-            margin-bottom: 1.5rem;
-        }
-
-        .service-link {
-            color: var(--neon-cyan);
-            text-decoration: none;
-            font-weight: 500;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: all 0.3s ease;
-        }
-
-        .service-link:hover {
-            gap: 1rem;
-            color: var(--neon-pink);
-        }
-
-        .parallax-section {
-            padding: 8rem 0;
-            position: relative;
-            background: rgba(5, 5, 16, 0.7);
-            overflow: hidden;
-        }
-
-        .parallax-bg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: url('https://images.unsplash.com/photo-1463171379579-3fdfb86d6285?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center/cover fixed;
-            opacity: 0.15;
-            z-index: -1;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .stat-card {
-            text-align: center;
-            padding: 2rem;
-            background: var(--card-bg);
-            border-radius: 20px;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .stat-number {
-            font-size: 3.5rem;
-            font-weight: 800;
-            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-pink));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-label {
-            color: var(--text-secondary);
-            font-size: 1.1rem;
-        }
-
-        .contact {
-            padding: 8rem 0;
-            position: relative;
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 3rem;
-            align-items: start;
-        }
-
-        .contact-info {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .contact-icon {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-        }
-
-        .contact-details h4 {
-            font-size: 1.2rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .contact-details p, .contact-details a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .contact-details a:hover {
-            color: var(--neon-cyan);
-        }
-
-        .contact-form {
-            background: var(--card-bg);
-            padding: 3rem;
-            border-radius: 20px;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: var(--text-secondary);
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 1rem;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            color: var(--text-primary);
-            font-family: inherit;
-            transition: all 0.3s ease;
-        }
-
-        .form-control:focus {
-            outline: none;
-            border-color: var(--neon-cyan);
-            box-shadow: 0 0 0 2px rgba(10, 240, 252, 0.2);
-        }
-
-        textarea.form-control {
-            min-height: 150px;
-            resize: vertical;
-        }
-
-        .submit-btn {
-            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-purple));
-            color: white;
-            border: none;
-            padding: 1rem 2.5rem;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: all 0.4s ease;
-            box-shadow: 0 10px 20px rgba(10, 240, 252, 0.3);
-        }
-
-        .submit-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(10, 240, 252, 0.4);
-        }
-
-        footer {
-            background: var(--darker-bg);
-            padding: 4rem 0 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 3rem;
-            margin-bottom: 3rem;
-        }
-
-        .footer-logo {
-            font-family: 'Exo 2', sans-serif;
-            font-weight: 800;
-            font-size: 2rem;
-            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-pink));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            margin-bottom: 0.5rem;
-            display: inline-block;
-        }
-
-        .footer-group {
-            font-family: 'Exo 2', sans-serif;
-            font-weight: 400;
-            font-size: 1.2rem;
-            color: var(--text-secondary);
-            margin-bottom: 1rem;
-        }
-
-        .footer-about p {
-            color: var(--text-secondary);
-            margin-bottom: 1.5rem;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .social-links a {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.1);
-            color: var(--text-primary);
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .social-links a:hover {
-            background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
-            transform: translateY(-3px);
-        }
-
-        .footer-heading {
-            font-size: 1.2rem;
-            margin-bottom: 1.5rem;
-            font-weight: 600;
-        }
-
-        .footer-links {
-            list-style: none;
-        }
-
-        .footer-links li {
-            margin-bottom: 0.8rem;
-        }
-
-        .footer-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .footer-links a:hover {
-            color: var(--neon-cyan);
-        }
-
-        .copyright {
-            text-align: center;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--text-secondary);
-        }
-
-        /* Responsive Design */
-        @media (max-width: 992px) {
-            h1 {
-                font-size: 3rem;
-            }
-            
-            .nav-links {
-                display: none;
-            }
-            
-            .mobile-menu-btn {
-                display: block;
-            }
-
-            .logo-group {
-                font-size: 1rem;
-            }
-        }
-
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2.5rem;
-            }
-            
-            .section-title h2 {
-                font-size: 2.5rem;
-            }
-            
-            .hero-badge {
-                font-size: 0.8rem;
-            }
-            
-            .hero p {
-                font-size: 1rem;
-            }
-
-            .logo-group {
-                display: none;
-            }
-        }
-
-        /* Animation utilities */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArlomiGroup | Marketing Digital en Redes Sociales</title>
+<meta name="description" content="Si tienes un negocio y quieres que la gente lo conozca en redes sociales, nosotros nos encargamos de eso.">
+<link rel="icon" type="image/png" href="logo-oficial-arlomigroup.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071633;--teal:#00c2b8;--cyan:#22d3ee;--coral:#ff5a7a;--pink:#ff2a6d;--ink:#10233f;--muted:#5b6b82;--bg:#f4f8fb;--wa:#25d366}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+h1,h2,h3{font-family:'Poppins',sans-serif;line-height:1.12}
+img{max-width:100%}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.topbar{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20}
+.topbar .wrap{display:flex;align-items:center;gap:16px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800}
+.brand img{height:52px;background:#fff;border-radius:12px;padding:4px}
+.brand span{font-size:1.15rem}
+nav{margin-left:auto;display:flex;gap:22px}
+nav a{text-decoration:none;color:#dbeafe;font-weight:600}
+.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;padding:13px 24px}
+.btn-wa{background:var(--wa);color:#062b16}
+.btn-grad{background:linear-gradient(90deg,var(--coral),var(--pink));color:#fff}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.45)}
+.hero{background:radial-gradient(900px 420px at 85% 10%,rgba(34,211,238,.35),transparent 60%),linear-gradient(135deg,var(--navy),#0b2a5e 55%,#0a3a4a);color:#fff;padding:64px 0 72px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.pill{display:inline-block;background:rgba(34,211,238,.16);border:1px solid rgba(34,211,238,.55);color:#a5f3fc;padding:8px 14px;border-radius:999px;font-weight:700;font-size:.85rem}
+.hero h1{font-size:clamp(2rem,4.4vw,3.4rem);font-weight:900;margin:20px 0 18px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--teal) 45%,#ff7a9e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#dbeafe;font-size:1.12rem}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin:28px 0 22px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;color:#e0f2fe;font-weight:600;font-size:.9rem}
+.chips span{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);padding:8px 12px;border-radius:999px}
+.video-card{background:#fff;color:var(--ink);border-radius:28px;padding:14px 14px 18px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.video-card video{width:100%;max-width:330px;aspect-ratio:9/16;object-fit:cover;display:block;margin:0 auto;border-radius:20px;background:#071633}
+.video-card h3{margin:14px 6px 4px;font-size:1.05rem;text-align:center}
+.video-card p{color:var(--muted);font-size:.92rem;text-align:center;padding:0 8px}
+.video-card .btn{display:block;text-align:center;margin:14px 6px 0}
+section{padding:72px 0}
+.kicker{color:#0e7490;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;font-size:.82rem}
+.section-head{max-width:760px;margin-bottom:36px}
+.section-head h2{font-size:clamp(1.7rem,3.4vw,2.5rem);margin:10px 0 12px;color:var(--navy)}
+.section-head p{color:var(--muted);font-size:1.05rem}
+.services{background:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--bg);border:1px solid #e2e8f0;border-radius:22px;padding:24px;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--teal),var(--cyan),var(--coral),var(--pink))}
+.icon{font-size:2rem;width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,#e0f2fe,#ccfbf1);margin-bottom:16px}
+.card h3{font-size:1.08rem;color:var(--navy);margin-bottom:8px}
+.card p{color:var(--muted);font-size:.96rem}
+.why{background:linear-gradient(135deg,var(--navy),#0b3b4d);color:#fff}
+.why h2{color:#fff}
+.why p{color:#cbd5e1}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.why-item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:24px}
+.why-item h3 span{color:var(--cyan)}
+.video-band{background:#fff}
+.video-band .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.video-band video{width:100%;max-width:330px;aspect-ratio:9/16;object-fit:cover;display:block;margin:0 auto;border-radius:24px;box-shadow:0 24px 50px rgba(7,22,51,.28);border:5px solid #fff;outline:3px solid var(--teal)}
+.contact{background:linear-gradient(90deg,#ff5a7a,#ff2a6d 55%,#7c3aed);color:#fff;text-align:center}
+.contact h2{font-size:clamp(1.8rem,3.5vw,2.6rem)}
+.contact p{max-width:640px;margin:12px auto 24px;color:#ffe4e6}
+.contact-cards{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.contact-cards a{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;border-radius:18px;padding:18px 22px;min-width:240px}
+.contact-cards strong{display:block;font-size:1.05rem}
+footer{background:var(--navy);color:#cbd5e1;padding:36px 0}
+footer .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+footer img{height:46px;background:#fff;border-radius:10px;padding:3px}
+.float-wa{position:fixed;right:18px;bottom:18px;z-index:30;background:var(--wa);color:#fff;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:1.8rem;text-decoration:none}
+@media(max-width:900px){.hero-grid,.video-band .wrap{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.why-grid{grid-template-columns:1fr}nav{display:none}.video-card{max-width:380px;margin:0 auto}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}section{padding:52px 0}.brand span{display:none}}
+</style>
 </head>
 <body>
-    <div id="particles-js"></div>
-    <div class="grid-background"></div>
-    
-    <header id="header">
-        <div class="container">
-            <div class="header-content">
-                <div class="logo">
-                    <img src="logo-oficial-arlomigroup.png" alt="Logo de ArlomiGroup" class="logo-img"><span class="logo-text">ARLOMI</span>
-                    <span class="logo-group">GROUP</span>
-                </div>
-                <nav class="nav-links">
-                    <a href="#services">Servicios</a>
-                    <a href="#about">Nosotros</a>
-                    <a href="#contact">Contacto</a>
-                    <a href="#blog">Blog</a>
-                </nav>
-            </div>
-        </div>
-    </header>
-
-    <section class="hero">
-        <div class="floating-elements">
-            <div class="floating-element float-1"></div>
-            <div class="floating-element float-2"></div>
-            <div class="floating-element float-3"></div>
-        </div>
-        <div class="container">
-            <div class="hero-content">
-                <span class="hero-badge">MARKETING DIGITAL EN REDES SOCIALES</span>
-                <h1>Si tienes un negocio y quieres que la gente lo conozca en redes sociales, <span>nosotros nos encargamos de eso.</span></h1>
-                <p>En ArlomiGroup impulsamos tu negocio en redes sociales con marketing digital, campañas promocionales y contenido que conecta con tus clientes y genera resultados.</p>
-                <a href="https://wa.me/50689761751" class="cta-button" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
-            </div>
-        </div>
-    </section>
-
-    <section class="services" id="services">
-        <div class="container">
-            <div class="section-title fade-in">
-                <h2>Nuestros Servicios</h2>
-                <p>Servicios de marketing digital para que tu negocio crezca en redes sociales.</p>
-            </div>
-            <div class="services-grid">
-                <div class="service-card fade-in">
-                    <div class="service-icon">
-                        <i class="fas fa-brain"></i>
-                    </div>
-                    <h3>Marketing Digital en Redes Sociales</h3>
-                    <p>Gestión y crecimiento de tu negocio en redes sociales con contenido y campañas que atraen clientes.</p>
-                    <a href="#contact" class="service-link">Conoce más <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="service-card fade-in">
-                    <div class="service-icon">
-                        <i class="fas fa-chart-network"></i>
-                    </div>
-                    <h3>Conseguir Seguidores para Páginas de Negocios</h3>
-                    <p>Aumentamos los seguidores de tu página de negocio para que más personas conozcan tus productos y servicios.</p>
-                    <a href="#contact" class="service-link">Conoce más <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="service-card fade-in">
-                    <div class="service-icon">
-                        <i class="fas fa-digital-tachograph"></i>
-                    </div>
-                    <h3>Campañas Promocionales en Facebook e Instagram</h3>
-                    <p>Campañas promocionales en Facebook e Instagram para negocios, en el lugar que sea, dirigidas a las personas correctas.</p>
-                    <a href="#contact" class="service-link">Conoce más <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <!-- New Services Start Here -->
-                <div class="service-card fade-in">
-                    <div class="service-icon">
-                        <i class="fas fa-cogs"></i>
-                    </div>
-                    <h3>Promoción de Eventos</h3>
-                    <p>Damos a conocer tu evento en redes sociales para que llegue a más personas y se llene de asistentes.</p>
-                    <a href="#contact" class="service-link">Conoce más <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="service-card fade-in">
-                    <div class="service-icon">
-                        <i class="fas fa-handshake"></i>
-                    </div>
-                    <h3>Promoción de Propiedades de Airbnb y Vrbo</h3>
-                    <p>Promocionamos tus propiedades de Airbnb y Vrbo para anfitriones, para que recibas más reservas y más huéspedes.</p>
-                    <a href="#contact" class="service-link">Conoce más <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="service-card fade-in">
-                    <div class="service-icon">
-                        <i class="fas fa-tachometer-alt"></i>
-                    </div>
-                    <h3>Diseño de Contenido</h3>
-                    <p>Creamos contenido atractivo para tus redes sociales: imágenes, videos y publicaciones que representan tu negocio.</p>
-                    <a href="#contact" class="service-link">Conoce más <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="service-card fade-in">
-                    <div class="service-icon">
-                        <i class="fas fa-tasks"></i>
-                    </div>
-                    <h3>Diseño Web</h3>
-                    <p>Diseñamos páginas web modernas y claras para tu negocio, para que tus clientes te encuentren y confíen en ti.</p>
-                    <a href="#contact" class="service-link">Conoce más <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="service-card fade-in">
-                    <div class="service-icon">
-                        <i class="fas fa-chess"></i>
-                    </div>
-                    <h3>Segmentación Inteligente, Reportes y Optimización</h3>
-                    <p>Segmentamos tus campañas para llegar a las personas correctas, te mostramos reportes claros y optimizamos tus anuncios para lograr mejores resultados.</p>
-                    <a href="#contact" class="service-link">Conoce más <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="service-card fade-in">
-                    <div class="service-icon">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <h3>¿Quieres que tu negocio sea conocido?</h3>
-                    <p>Escríbenos por WhatsApp al +506 8976 1751 y empecemos hoy a dar a conocer tu negocio.</p>
-                    <a href="#contact" class="service-link">Conoce más <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <!-- New Services End Here -->
-            </div>
-        </div>
-    </section>
-
-    <section class="parallax-section">
-        <div class="parallax-bg"></div>
-        <div class="container">
-            <div class="stats-grid">
-                <div class="stat-card fade-in">
-                    <div class="stat-number" id="stat1">0</div>
-                    <div class="stat-label">Proyectos Completados</div>
-                </div>
-                <div class="stat-card fade-in">
-                    <div class="stat-number" id="stat2">0</div>
-                    <div class="stat-label">Clientes Felices</div>
-                </div>
-                <div class="stat-card fade-in">
-                    <div class="stat-number" id="stat3">0</div>
-                    <div class="stat-label">Equipo de Expertos</div>
-                </div>
-                <div class="stat-card fade-in">
-                    <div class="stat-number" id="stat4">0</div>
-                    <div class="stat-label">Premios Ganados</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="contact" id="contact">
-        <div class="container">
-            <div class="section-title fade-in">
-                <h2>Contáctanos</h2>
-                <p>¿Listo para que tu negocio sea conocido en redes sociales? Escríbenos hoy y hablemos de tu proyecto.</p>
-            </div>
-            <div class="contact-grid">
-                <div class="contact-info">
-                    <div class="contact-item fade-in">
-                        <div class="contact-icon">
-                            <i class="fas fa-phone"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h4>WhatsApp</h4>
-                            <a href="https://wa.me/50689761751">+506 8976 1751</a>
-                        </div>
-                    </div>
-                    <div class="contact-item fade-in">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h4>Correo Electrónico</h4>
-                            <a href="mailto:ARLOMIGROUPLLC@gmail.com">ARLOMIGROUPLLC@gmail.com</a>
-                        </div>
-                    </div>
-                    <div class="contact-item fade-in">
-                        <div class="contact-icon">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h4>Sitio Web</h4>
-                            <p>arlomigroup.com</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="contact-form fade-in">
-                    <form id="contactForm">
-                        <div class="form-group">
-                            <label for="name">Tu Nombre</label>
-                            <input type="text" id="name" class="form-control" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Tu Correo Electrónico</label>
-                            <input type="email" id="email" class="form-control" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Tu Mensaje</label>
-                            <textarea id="message" class="form-control" required></textarea>
-                        </div>
-                        <button type="submit" class="submit-btn">Enviar Mensaje</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-about">
-                    <img src="logo-oficial-arlomigroup.png" alt="Logo de ArlomiGroup" style="width:44px;height:44px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:.5rem;"><span class="footer-logo">ARLOMI</span>
-                    <div class="footer-group">GROUP</div>
-                    <p>Ayudamos a negocios a ser conocidos en redes sociales con marketing digital, campañas y contenido desde 2023.</p>
-                    <div class="social-links">
-                        <a href="https://www.facebook.com/profile.php?id=61564207270169" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
-                        <a href="https://wa.me/50689761751" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
-                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                    </div>
-                </div>
-                <div class="footer-links-container">
-                    <h4 class="footer-heading">Enlaces Rápidos</h4>
-                    <ul class="footer-links">
-                        <li><a href="#services">Servicios</a></li>
-                        <li><a href="#about">Nosotros</a></li>
-                        <li><a href="#contact">Contacto</a></li>
-                        <li><a href="#blog">Blog</a></li>
-                    </ul>
-                </div>
-                <div class="footer-links-container">
-                    <h4 class="footer-heading">Servicios</h4>
-                    <ul class="footer-links">
-                        <li><a href="#">Marketing Digital en Redes Sociales</a></li>
-                        <li><a href="#">Conseguir Seguidores para Páginas de Negocios</a></li>
-                        <li><a href="#">Campañas Promocionales en Facebook e Instagram</a></li>
-                        <li><a href="#">Promoción de Eventos</a></li>
-                        <li><a href="#">Promoción de Propiedades de Airbnb y Vrbo</a></li>
-                        <li><a href="#">Diseño de Contenido</a></li>
-                        <li><a href="#">Diseño Web</a></li>
-                        <li><a href="#">Segmentación Inteligente, Reportes y Optimización</a></li>
-                        <li><a href="#">¿Quieres que tu negocio sea conocido?</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="copyright">
-                <p>&copy; 2025 ARLOMI GROUP LLC. Todos los derechos reservados.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <script>
-        // Particles.js configuration
-        particlesJS('particles-js', {
-            particles: {
-                number: { value: 80, density: { enable: true, value_area: 800 } },
-                color: { value: "#0ff0fc" },
-                shape: { type: "circle" },
-                opacity: { value: 0.5, random: true },
-                size: { value: 3, random: true },
-                line_linked: {
-                    enable: true,
-                    distance: 150,
-                    color: "#0ff0fc",
-                    opacity: 0.2,
-                    width: 1
-                },
-                move: {
-                    enable: true,
-                    speed: 2,
-                    direction: "none",
-                    random: true,
-                    straight: false,
-                    out_mode: "out",
-                    bounce: false
-                }
-            },
-            interactivity: {
-                detect_on: "canvas",
-                events: {
-                    onhover: { enable: true, mode: "grab" },
-                    onclick: { enable: true, mode: "push" },
-                    resize: true
-                },
-                modes: {
-                    grab: { distance: 140, line_linked: { opacity: 0.5 } },
-                    push: { particles_nb: 4 }
-                }
-            },
-            retina_detect: true
-        });
-
-        // Header scroll effect
-        window.addEventListener('scroll', function() {
-            const header = document.getElementById('header');
-            if (window.scrollY > 50) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-        });
-
-        // Fade-in animation on scroll
-        const fadeElements = document.querySelectorAll('.fade-in');
-        
-        const fadeInObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.1 });
-        
-        fadeElements.forEach(el => {
-            fadeInObserver.observe(el);
-        });
-
-        // Animated stats counter
-        const statValues = [250, 120, 35, 15];
-        const statElements = [
-            document.getElementById('stat1'),
-            document.getElementById('stat2'),
-            document.getElementById('stat3'),
-            document.getElementById('stat4')
-        ];
-        
-        const statObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    statElements.forEach((el, index) => {
-                        animateValue(el, 0, statValues[index], 2000);
-                    });
-                    statObserver.disconnect();
-                }
-            });
-        }, { threshold: 0.5 });
-        
-        statObserver.observe(document.querySelector('.parallax-section'));
-        
-        function animateValue(element, start, end, duration) {
-            let startTimestamp = null;
-            const step = (timestamp) => {
-                if (!startTimestamp) startTimestamp = timestamp;
-                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-                element.innerHTML = Math.floor(progress * (end - start) + start);
-                if (progress < 1) {
-                    window.requestAnimationFrame(step);
-                }
-            };
-            window.requestAnimationFrame(step);
-        }
-
-        // Form submission
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('¡Gracias por tu mensaje! Te contactaremos pronto.');
-            this.reset();
-        });
-    </script>
+<header class="topbar">
+<div class="wrap">
+<a class="brand" href="#inicio"><img src="logo-oficial-arlomigroup.png" alt="Logo oficial de ArlomiGroup"><span>ArlomiGroup</span></a>
+<nav><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#video">Video</a><a href="#contacto">Contacto</a></nav>
+<a class="btn btn-wa" href="https://wa.me/50689761751" target="_blank" rel="noopener" style="margin-left:auto">WhatsApp</a>
+</div>
+</header>
+<main id="inicio">
+<section class="hero">
+<div class="wrap hero-grid">
+<div>
+<span class="pill">Marketing digital - Redes sociales</span>
+<h1>Si tienes un negocio y quieres que la gente lo conozca en redes sociales, <em>nosotros nos encargamos de eso</em></h1>
+<p class="lead">Hacemos crecer tu negocio en redes sociales con estrategias, contenido y campanas que conectan con las personas correctas.</p>
+<div class="cta-row">
+<a class="btn btn-wa" href="https://wa.me/50689761751" target="_blank" rel="noopener">WhatsApp: +506 8976 1751</a>
+<a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+</div>
+<div class="chips"><span>Seguidores reales</span><span>Campanas en Facebook e Instagram</span><span>Reportes y optimizacion</span></div>
+</div>
+<div class="video-card" id="video">
+<video controls playsinline preload="metadata" poster="logo-oficial-arlomigroup.png" src="media-generation-arlomigroup-presentadora-v3-lo-0-8b31c99f-892d-45b9-a44b-32315576a0a8.mp4" aria-label="Video de la presentadora de ArlomiGroup">Tu navegador no puede reproducir este video. Escribenos por WhatsApp: +506 8976 1751.</video>
+<h3>Conoce a ArlomiGroup</h3>
+<p>Mira el video de nuestra presentadora y descubre como impulsamos tu negocio en redes sociales.</p>
+<a class="btn btn-grad" href="https://wa.me/50689761751" target="_blank" rel="noopener">Quiero impulsar mi negocio</a>
+</div>
+</div>
+</section>
+<section class="services" id="servicios">
+<div class="wrap">
+<div class="section-head"><span class="kicker">Nuestros servicios</span><h2>Todo lo que tu negocio necesita para destacar</h2><p>Servicios de marketing digital pensados para atraer clientes, aumentar tu visibilidad y hacer crecer tus ventas.</p></div>
+<div class="grid">
+<article class="card"><div class="icon">📱</div><h3>Marketing Digital en Redes Sociales</h3><p>Estrategias efectivas para aumentar tu visibilidad y atraer clientes en las plataformas más importantes.</p></article>
+<article class="card"><div class="icon">👥</div><h3>Conseguir Seguidores para Páginas de Negocios</h3><p>Aumentamos tu audiencia con seguidores reales interesados en tu negocio.</p></article>
+<article class="card"><div class="icon">📣</div><h3>Campañas Promocionales en Facebook e Instagram</h3><p>Diseñamos campañas publicitarias que generan resultados y maximizan tu inversión.</p></article>
+<article class="card"><div class="icon">🎉</div><h3>Promoción de Eventos</h3><p>Damos a conocer tus eventos para que lleguen a más personas y sean un éxito.</p></article>
+<article class="card"><div class="icon">🏡</div><h3>Promoción de Propiedades de Airbnb y Vrbo</h3><p>Destacamos tus propiedades para atraer más huéspedes y reservas.</p></article>
+<article class="card"><div class="icon">🎨</div><h3>Diseño de Contenido</h3><p>Creamos contenido visual atractivo y profesional que conecta con tu audiencia.</p></article>
+<article class="card"><div class="icon">💻</div><h3>Diseño Web</h3><p>Desarrollamos sitios web modernos y funcionales que representan tu marca.</p></article>
+<article class="card"><div class="icon">🎯</div><h3>Segmentación Inteligente, Reportes y Optimización</h3><p>Analizamos datos para optimizar tus campañas y garantizar el mejor retorno de inversión.</p></article>
+</div>
+</div>
+</section>
+<section class="why">
+<div class="wrap">
+<div class="section-head"><span class="kicker" style="color:#67e8f9">¿Por qué ArlomiGroup?</span><h2>Nos encargamos de todo, tú te enfocas en tu negocio</h2><p>Estrategia, contenido, campañas y medición en un solo lugar.</p></div>
+<div class="why-grid">
+<div class="why-item"><h3><span>01</span> Estrategia clara</h3><p>Definimos a quién quieres llegar y cómo hacerlo en cada red social.</p></div>
+<div class="why-item"><h3><span>02</span> Contenido que conecta</h3><p>Diseño y mensajes pensados para tu audiencia y para tu marca.</p></div>
+<div class="why-item"><h3><span>03</span> Resultados medibles</h3><p>Segmentación inteligente, reportes y optimización continua de tus campañas.</p></div>
+</div>
+</div>
+</section>
+<section class="video-band">
+<div class="wrap">
+<div><span class="kicker">Video destacado</span><h2 style="color:var(--navy);font-size:clamp(1.7rem,3.4vw,2.4rem);margin:10px 0 12px">Mira cómo trabajamos por tu negocio</h2><p style="color:var(--muted)">En este video, nuestra presentadora te cuenta qué hace ArlomiGroup por los negocios que quieren crecer en redes sociales. Al final encontrarás nuestro WhatsApp para escribirnos directamente.</p><div class="cta-row"><a class="btn btn-grad" href="https://wa.me/50689761751" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></div></div>
+<div><video controls playsinline preload="metadata" poster="logo-oficial-arlomigroup.png" src="media-generation-arlomigroup-presentadora-v3-lo-0-8b31c99f-892d-45b9-a44b-32315576a0a8.mp4" aria-label="Video de la presentadora de ArlomiGroup"></video></div>
+</div>
+</section>
+<section class="contact" id="contacto">
+<div class="wrap">
+<h2>¿Listo para que más personas conozcan tu negocio?</h2>
+<p>Escríbenos hoy y empecemos a impulsar tu presencia en redes sociales.</p>
+<a class="btn btn-wa" href="https://wa.me/50689761751" target="_blank" rel="noopener" style="font-size:1.05rem">WhatsApp: +506 8976 1751</a>
+<div class="contact-cards">
+<a href="https://wa.me/50689761751" target="_blank" rel="noopener"><strong>WhatsApp</strong>+506 8976 1751</a>
+<a href="mailto:ARLOMIGROUPLLC@gmail.com"><strong>Correo electrónico</strong>ARLOMIGROUPLLC@gmail.com</a>
+<a href="https://www.facebook.com/profile.php?id=61564207270169" target="_blank" rel="noopener"><strong>Facebook</strong>Síguenos en nuestra página</a>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap">
+<div style="display:flex;align-items:center;gap:12px"><img src="logo-oficial-arlomigroup.png" alt="Logo oficial de ArlomiGroup"><strong style="color:#fff">ArlomiGroup</strong></div>
+<p>© 2026 ArlomiGroup. Marketing Digital en Redes Sociales.</p>
+<a href="https://www.facebook.com/profile.php?id=61564207270169" target="_blank" rel="noopener" style="color:#fff">Facebook</a>
+</div>
+</footer>
+<a class="float-wa" href="https://wa.me/50689761751" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">💬</a>
 </body>
 </html>
